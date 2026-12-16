@@ -400,6 +400,53 @@ section.block{margin-top:32px}
 }
 @media print{.statusstrip,.skip{display:none!important}.wrap{display:block}}
 
+
+/* ===== Tutorial + plain-English simplification layer ===== */
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn.howto{background:#fff;color:var(--navy);border-color:#fff}
+.btn.howto:hover{background:var(--navy-muted)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.stepnav button.nav-howto{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--accent);
+  border-radius:4px;background:var(--ok-bg);color:var(--ink);font-size:13.5px;font-weight:700;text-align:left}
+.stepnav button.nav-howto:hover{background:var(--selected)}
+.tutorial{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:6px;
+  padding:20px;margin-top:16px}
+.tutorial[hidden]{display:none}
+.tut-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.tutorial h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em;color:var(--navy)}
+@media (prefers-color-scheme:dark){.tutorial h2{color:var(--ink)}}
+.tut-lead{color:var(--muted);margin:6px 0 16px;max-width:80ch}
+.tut-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.tut-steps{grid-template-columns:minmax(0,1fr)}}
+.tut-steps li{background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tut-num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:4px;background:var(--primary);color:#fff;font-weight:700;flex:none}
+@media (prefers-color-scheme:dark){.tut-num{background:var(--secondary)}}
+.tut-steps h3{margin:0;font-size:16px;font-weight:700}
+.tut-steps p{margin:0;font-size:14px;color:var(--muted)}
+.tut-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tut-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line-strong);
+  border-radius:4px;background:var(--panel2);color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none}
+.tut-links a:hover{background:var(--chip)}
+.tut-example{margin-top:12px;background:var(--selected);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:14.5px}
+.tut-example h3{margin:0 0 6px;font-size:15.5px}
+.tut-example p{margin:0 0 10px;max-width:84ch}
+.tut-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-weight:600}
+.tut-flow .o{background:var(--panel2);border:1px solid var(--line-strong);border-radius:4px;padding:6px 10px;font-size:13.5px}
+.tut-flow .arr{color:var(--muted)}
+.tutorial .tut-warn{font-size:13.5px;color:var(--warn-ink);background:var(--amber);border:1px solid var(--amber-line);
+  border-radius:6px;padding:10px 12px;margin:12px 0 0}
+.nextstep{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.nextstep .next-label{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+details.advanced{margin-top:16px;border:1px dashed var(--line-strong);border-radius:6px;padding:12px 16px}
+details.advanced summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details.advanced .hint{margin-top:8px}
+.srcdefs{display:grid;gap:6px;margin:0 0 12px;padding:0;list-style:none;font-size:14px}
+.srcdefs li{background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:8px 12px}
+.opt{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line-strong);
+  color:var(--muted);border-radius:2px;padding:2px 6px;vertical-align:2px;white-space:nowrap}
+@media (min-width:1024px){.tutorial{grid-column:2;min-width:0}}
+@media (max-width:640px){.tutorial{padding:16px 12px}.tut-steps li{padding:14px}.nextstep .btn{flex:1}}
+@media print{.tutorial,.nextstep,.hero-actions,.stepnav button.nav-howto{display:none!important}}
 </style>
 </head>
 <body>
@@ -408,31 +455,33 @@ section.block{margin-top:32px}
 
 <header class="hero">
   <h1>EU food label generator</h1>
-  <p>Build a back-of-pack label in the order Regulation (EU) No 1169/2011 requires — energy, fat, saturates,
-  carbohydrate, sugars, fibre (if you declare it), protein, salt — with the 14 allergens emphasised in your
-  ingredients list. Search <b>2,887 ingredients</b> from the UK CoFID dataset, add your recipe weights and finished
-  yield, and the per-100&nbsp;g values are calculated for you. Not sure a number is true? Step 2 cross-checks the
-  same food across CoFID, Open Food Facts and (with your own free key) USDA, flags disagreements, and recommends —
-  you decide. Free, no sign-up.</p>
+  <p>Make a back-of-pack food label in the order EU law requires, with allergens in <b>bold</b>.
+  Start from an example, search a food, or type your recipe — then check the values, review the label,
+  and download it. Free, no sign-up. Nothing is applied automatically: you always decide what goes on your label.</p>
+  <div class="hero-actions">
+    <button class="btn howto" type="button" data-howto>How to use — 3 easy steps</button>
+    <a class="btn" href="#presets" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">Start with an example</a>
+  </div>
   <div class="row">
     <span class="pill"><b>2,887</b> searchable ingredients (CoFID 2021)</span>
     <span class="pill"><b>7</b> mandatory nutrients</span>
     <span class="pill">Fibre = <b>voluntary</b>, but must be accurate if shown</span>
     <span class="pill"><b>14</b> allergens to emphasise</span>
     <span class="pill">Per <b>100 g / 100 ml</b></span>
-    <span class="pill">Cross-check: <b>CoFID · Open Food Facts · USDA</b></span>
+    <span class="pill">Compare sources: <b>CoFID · Open Food Facts · USDA</b></span>
   </div>
 </header>
 
 <nav class="stepnav" aria-label="Label steps">
   <span class="rail-label">Workflow</span>
   <a href="#step1"><span class="n">1</span>Product</a>
-  <a href="#verifyCard"><span class="n">2</span>Cross-check</a>
+  <a href="#verifyCard"><span class="n">2</span>Compare sources</a>
   <a href="#recipeCard"><span class="n">3</span>Recipe</a>
   <a href="#step4"><span class="n">4</span>Nutrition</a>
   <a href="#step5"><span class="n">5</span>Allergens</a>
   <span class="spacer"></span>
-  <a class="nav-plain" href="#preview">Label preview</a>
+  <button class="nav-howto" type="button" data-howto>How to use</button>
+  <a class="nav-plain" href="#preview">Review label</a>
   <a class="nav-plain nav-extra" href="#rules">EU rules</a>
   <a class="nav-plain nav-extra" href="#tools">Free tools</a>
 </nav>
@@ -440,25 +489,81 @@ section.block{margin-top:32px}
 <div class="statusstrip" aria-label="Tool status">
   <span class="statusitem"><span class="sdot ok" aria-hidden="true"></span><span class="slabel">Label check</span><strong id="statusChecks">—</strong></span>
   <span class="statusitem"><span class="sdot info" aria-hidden="true"></span><span class="slabel">Sources</span><strong>CoFID built in · Open Food Facts</strong></span>
-  <span class="statusitem"><span class="sdot" aria-hidden="true"></span><span class="slabel">USDA</span><strong id="statusUsda">off — add your key in step 2</strong></span>
+  <span class="statusitem"><span class="sdot" aria-hidden="true"></span><span class="slabel">USDA</span><strong id="statusUsda">off — optional, step 2</strong></span>
   <span class="statusitem"><span class="slabel">Exports</span><strong>SVG · text · copy</strong></span>
 </div>
 
-<div class="presets" role="group" aria-label="Example presets">
-  <span>Start from:</span>
+<section class="tutorial" id="tutorial" aria-labelledby="tutorialTitle">
+  <div class="tut-head">
+    <h2 id="tutorialTitle">Start here — 3 easy steps</h2>
+    <button class="btn" id="tutorialDismiss" type="button" aria-label="Hide this guide">Hide guide</button>
+  </div>
+  <p class="tut-lead">New here? Follow these three steps. You can skip any step you don’t need, go back at any
+  time, and nothing you type is lost. Reopen this guide any time with the <b>How to use</b> button.</p>
+  <ol class="tut-steps">
+    <li>
+      <span class="tut-num" aria-hidden="true">1</span>
+      <h3>Choose a starting point</h3>
+      <p>Load an example below, search a food or product in step 2, or type your recipe in step 3.
+      Already have supplier or lab values? Just type them in step 4.</p>
+      <div class="tut-links">
+        <a href="#presets">Examples</a><a href="#verifyCard">Search food</a><a href="#recipeCard">Type a recipe</a>
+      </div>
+    </li>
+    <li>
+      <span class="tut-num" aria-hidden="true">2</span>
+      <h3>Check the values</h3>
+      <p>Compare sources side by side, use the values you trust, and fix anything the label check warns about.
+      If sources disagree, that disagreement is the warning — investigate it.</p>
+      <div class="tut-links">
+        <a href="#verifyCard">Compare sources</a><a href="#step4">Nutrition values</a>
+      </div>
+    </li>
+    <li>
+      <span class="tut-num" aria-hidden="true">3</span>
+      <h3>Review and download</h3>
+      <p>Tap your allergens in step 5, read the label preview as a customer would, then download the label
+      as SVG (for print artwork) or text.</p>
+      <div class="tut-links">
+        <a href="#step5">Allergens</a><a href="#preview">Review label</a>
+      </div>
+    </li>
+  </ol>
+  <div class="tut-example">
+    <h3>Worked mini-example (illustrative)</h3>
+    <div class="tut-flow" aria-label="Example flow">
+      <span class="o">Pack says fibre 0.0 g</span><span class="arr" aria-hidden="true">→</span>
+      <span class="o">That looks wrong for dried chick peas</span><span class="arr" aria-hidden="true">→</span>
+      <span class="o">Compare sources in step 2</span><span class="arr" aria-hidden="true">→</span>
+      <span class="o">Sources say about 10.7 g fibre per 100 g</span><span class="arr" aria-hidden="true">→</span>
+      <span class="o">Correct it, then verify</span>
+    </div>
+    <p>A real dried chick pea pack declared <b>fibre 0.0&nbsp;g</b> — implausible for chick peas. Cross-checking
+    standard sources gives about <b>10.7&nbsp;g fibre per 100&nbsp;g</b>, so 0.0&nbsp;g was almost certainly a
+    labelling error. That is exactly what step 2 is for: spot the value that can’t be right before it reaches print.</p>
+    <button class="btn" data-preset="chickpeas" type="button">Load the chick pea example</button>
+  </div>
+  <p class="tut-warn"><b>Do your own research:</b> examples and database values are starting points, not proof.
+  Before selling, verify final values against your <b>supplier specification or lab analysis</b>.</p>
+</section>
+
+<div class="presets" id="presets" role="group" aria-label="Example presets">
+  <span>Start from an example:</span>
   <button class="btn" data-preset="chickpeas" type="button">Dried chick peas (fibre corrected)</button>
   <button class="btn" data-preset="peanut" type="button">Peanut butter</button>
   <button class="btn" data-preset="oat" type="button">Oat drink</button>
   <button class="btn" data-preset="blank" type="button">Blank label</button>
 </div>
-<p class="hint">Examples are illustrative starting points, <b>not verified values</b> — the chick pea figures come from a retail pack with fibre corrected to a standard profile, and the others are typical values. Replace every value with your supplier specification or lab result before printing.</p>
+<p class="hint">Examples are illustrative, <b>not verified values</b>. Replace every value with your supplier specification or lab result before printing.</p>
 
 <div class="grid">
   <!-- FORM -->
   <div class="form-col">
     <div class="card" id="step1">
       <h2><span class="step">1</span>Product details</h2>
-      <p class="sub">The name of the food, net quantity, ingredients and the responsible business are mandatory particulars (Article 9).</p>
+      <p class="sub"><b>What to do:</b> fill in the fields marked * — food name, net quantity, ingredients and your
+      business name &amp; EU address (required by Article 9). Brand, storage, batch and origin are optional.
+      <b>Next:</b> compare sources in step 2, or skip straight to nutrition if you already trust your values.</p>
       <div class="fields">
         <label class="f">Brand (optional)<input type="text" id="brand" autocomplete="off"></label>
         <label class="f">Name of the food *<input type="text" id="name" autocomplete="off"></label>
@@ -484,36 +589,42 @@ section.block{margin-top:32px}
           <input type="text" id="business" autocomplete="off"></label>
         <label class="f full">Origin / other particulars (optional)<input type="text" id="origin" placeholder="e.g. Packed in Ireland using non-EU chick peas" autocomplete="off"></label>
       </div>
+      <div class="nextstep"><span class="next-label">Next</span>
+        <a class="btn primary" href="#verifyCard">Continue to compare sources ↓</a>
+        <a class="btn" href="#step4">Skip to nutrition</a></div>
     </div>
 
     <div class="card" id="verifyCard">
-      <h2><span class="step">2</span>Cross-check a product or ingredient across sources</h2>
-      <p class="sub">Search a product name, an ingredient, or a barcode. This page checks the same food in
-      <b>CoFID</b> (analysed UK data, built in — works offline), <b>Open Food Facts</b> (crowd-sourced packaged
-      products, no key needed) and, if you add your own key below, <b>USDA FoodData Central</b> (US data).
-      It then puts the sources side by side, flags where they disagree or look implausible, and recommends one —
-      <b>you</b> decide what, if anything, goes on your label. Nothing is applied automatically, and no AI-generated
-      values are used: every number comes from a named source you can open and inspect.</p>
-      <div class="dyor"><b>Do your own research:</b> a database match is not proof. Values below are only as good as
-      the source record — crowd-sourced entries can copy a wrong pack label, and generic entries may not match your
-      supplier’s ingredient. Before selling, verify against your <b>supplier specification or lab analysis</b>.
-      If sources disagree, that disagreement is the warning: investigate it, don’t average it away.</div>
+      <h2><span class="step">2</span>Compare sources — check a value is true <span class="opt">Optional</span></h2>
+      <p class="sub"><b>What to do:</b> search a food, product or barcode. The same food is looked up in up to
+      three sources, shown side by side, with disagreements and implausible values flagged. Pick the values you
+      trust — nothing is applied automatically. <b>Skip this step</b> if you already have supplier or lab values.
+      <b>Next:</b> recipe (step 3) or nutrition (step 4).</p>
+      <ul class="srcdefs">
+        <li><b>CoFID</b> — analysed UK ingredient data, built into this page. No key, works offline.</li>
+        <li><b>Open Food Facts</b> — crowd-sourced packaged products. Useful, but entries can copy a wrong pack label.</li>
+        <li><b>USDA</b> — US government food database. Optional: it needs your own free key (BYOK = “bring your own key”, so your quota is used, never a shared token).</li>
+      </ul>
+      <div class="dyor"><b>Do your own research:</b> a database match is not proof. Before selling, verify against
+      your <b>supplier specification or lab analysis</b>. If sources disagree, investigate — don’t average it away.</div>
       <div class="searchrow">
         <input type="text" id="verifySearch" placeholder="Product, ingredient or barcode — try “dried chick peas”, “Nutella”, 3017620422003"
           autocomplete="off" aria-label="Search across sources">
-        <button class="btn primary" id="verifyBtn" type="button">Search all sources</button>
+        <button class="btn primary" id="verifyBtn" type="button">Search food</button>
       </div>
-      <p class="hint">Search runs only when you press the button (no search-as-you-type), and repeat searches are
-      served from a cache in this tab — that keeps this free page inside Open Food Facts’ and USDA’s rate limits.
-      Add your current step-4 values as a comparison column if you have supplier or lab figures to check against.</p>
-      <div class="dlrow" style="margin-top:6px">
-        <button class="btn" id="addManual" type="button">Add my current values (supplier / lab) to comparison</button>
-      </div>
+      <p class="hint">Search runs only when you press the button, and repeats are cached in this tab — that keeps
+      this free page inside the sources’ rate limits.</p>
+      <details class="advanced">
+        <summary>Optional: compare your supplier or lab values</summary>
+        <p class="hint">Already have figures you trust? Add your current step-4 values as an extra column and
+        compare every source against them.</p>
+        <div class="dlrow"><button class="btn" id="addManual" type="button">Compare my supplier / lab values</button></div>
+      </details>
       <div id="verifyResults" aria-live="polite"></div>
       <div id="verifyCompare"></div>
 
       <details class="byok" id="byokPanel">
-        <summary>Optional: your own USDA API key (bring your own key)</summary>
+        <summary>Optional / Advanced: add USDA with your own key (BYOK)</summary>
         <p class="hint" style="margin-top:8px">The app works fully without a key — CoFID and Open Food Facts need
         none. A free USDA FoodData Central key adds USDA as a third verification source, using <b>your</b> quota
         (about 1,000 requests/hour) instead of any shared token. There is no embedded or shared key in this page.
@@ -534,15 +645,17 @@ section.block{margin-top:32px}
         with access to this browser profile could read it, so don’t use a shared computer, and never share
         screenshots or exports that show it. Clear it here when you’re done on a device that isn’t only yours.</div>
       </details>
+      <div class="nextstep"><span class="next-label">Next</span>
+        <a class="btn primary" href="#recipeCard">Continue to recipe ↓</a>
+        <a class="btn" href="#step4">Skip to nutrition</a></div>
     </div>
 
     <div class="card" id="recipeCard">
-      <h2><span class="step">3</span>Ingredient search &amp; recipe calculation</h2>
-      <p class="sub">Search the <b>McCance &amp; Widdowson CoFID 2021</b> dataset (2,887 foods, values per 100&nbsp;g edible
-      portion; alcoholic drinks per 100&nbsp;ml in the source), add each ingredient with the weight you actually use,
-      then enter the <b>finished weight</b> of the batch. That yield step is what makes the numbers honest: water lost
-      in baking concentrates nutrients, water absorbed in soaking or boiling dilutes them. Weigh the finished product —
-      don’t guess.</p>
+      <h2><span class="step">3</span>Recipe — calculate nutrition from ingredients <span class="opt">Optional</span></h2>
+      <p class="sub"><b>What to do:</b> search each ingredient, add the weight you actually use, then enter the
+      <b>finished weight</b> of the batch (weigh it — water lost in baking concentrates nutrients, water absorbed
+      dilutes them). Values per 100&nbsp;g are calculated for you from 2,887 CoFID foods.
+      <b>Skip this step</b> for a single-ingredient product or if you already have values. <b>Next:</b> nutrition (step 4).</p>
       <div class="searchrow">
         <input type="text" id="ingSearch" placeholder="Search ingredients — try “chick peas”, “urad”, “wheat flour”, “sunflower oil”"
           autocomplete="off" aria-label="Search ingredients">
@@ -553,7 +666,7 @@ section.block{margin-top:32px}
       <div class="results" id="searchResults"></div>
 
       <details class="custom">
-        <summary>Ingredient not in CoFID? Add it from a supplier specification</summary>
+        <summary>Optional: ingredient not listed? Add it from a supplier specification</summary>
         <p class="hint">Enter the supplier’s values per 100&nbsp;g exactly as declared. Leave a box blank if the spec
         doesn’t give it — the recipe total will be flagged incomplete for that nutrient instead of pretending it is zero.</p>
         <div class="fields">
@@ -586,15 +699,17 @@ section.block{margin-top:32px}
         <div class="sumgrid" id="sumGrid"></div>
         <div id="recipeWarnings" aria-live="polite"></div>
         <div class="dlrow">
-          <button class="btn primary" id="applyRecipe" type="button">Apply nutrition to label ↓</button>
+          <button class="btn primary" id="applyRecipe" type="button">Use these values in step 4 ↓</button>
           <button class="btn" id="applyIngredients" type="button">Use as ingredients list</button>
           <button class="btn" id="clearRecipe" type="button">Clear recipe</button>
         </div>
-        <p class="hint">“Apply nutrition” fills step 4 (you can still edit every value). “Use as ingredients list” writes
+        <p class="hint">“Use these values” fills step 4 (you can still edit every value). “Use as ingredients list” writes
         step 1 in descending order of weight using the label names above — check each name and allergen before printing.
         Recipe values are per 100&nbsp;g; for a drink declared per 100&nbsp;ml, divide by its density (g/ml).</p>
       </div>
-      <p class="hint" style="margin-top:12px"><b>How CoFID values are converted for an EU label:</b> CoFID carbohydrate is
+      <details class="advanced">
+        <summary>Advanced: how CoFID values are converted for an EU label</summary>
+      <p class="hint"> CoFID carbohydrate is
       expressed as monosaccharide equivalents, so it is converted back to carbohydrate weight (starch ÷ 1.10, sugars and
       the remainder ÷ 1.05) following the CoFID user guide’s labelling section; protein is recalculated as total nitrogen
       × 6.25 as Regulation 1169/2011 defines it; salt = sodium × 2.5; fibre uses the AOAC value where CoFID has one,
@@ -603,23 +718,31 @@ section.block{margin-top:32px}
       never silently treated as zero. Cooking losses of fat or sugar into drained water, oil left in the pan, and
       fermentation changes are <b>not</b> modelled: the yield weight captures water change only, so adjust or use lab
       analysis for a product you sell.</p>
+      </details>
+      <div class="nextstep"><span class="next-label">Next</span>
+        <a class="btn primary" href="#step4">Continue to nutrition ↓</a></div>
     </div>
 
     <div class="card" id="step4">
       <h2><span class="step">4</span>Nutrition per 100 <span id="unitEcho">g</span></h2>
-      <p class="sub">Type values yourself, or apply the cross-check from step 2 or the recipe calculation from step 3 and edit from there.
-      <span class="tag m">Mandatory</span> the big 7 &nbsp;·&nbsp; <span class="tag v">Voluntary</span> lines are only printed if you switch them on below.
-      Enter the <b>actual unrounded amounts</b> — including fibre, polyols and alcohol even if you don’t print those lines, because they still count towards energy.
-      Printed values are rounded using the European Commission’s 2012 rounding guidance (e.g. 10 g or more to the nearest gram; salt under 1 g to 0.01 g).</p>
+      <p class="sub"><b>What to do:</b> check or type the values per 100&nbsp;<span class="unitEcho2">g</span> — from
+      step 2, step 3, your supplier, or your lab. <span class="tag m">Mandatory</span> lines must be printed;
+      <span class="tag v">Voluntary</span> lines print only if switched on below. Enter <b>actual unrounded amounts</b>
+      (including fibre, polyols and alcohol even if not printed — they count towards energy); printing rounds them
+      using the European Commission’s 2012 guidance. <b>Next:</b> allergens (step 5).</p>
       <div class="nutgrid" id="nutgrid"></div>
       <div class="energybox">
         <div><div class="hint" style="font-weight:800">Energy (calculated)</div><div class="big" id="energyOut">—</div></div>
-        <p class="hint" id="energyNote">Annex XIV factors per gram: fat 37 kJ/9 kcal · carbohydrate <b>except polyols</b> 17/4 · polyols 10/2.4 (erythritol 0) · protein 17/4 · fibre 8/2 · alcohol 29/7. Polyols are part of carbohydrate, so they are not counted twice; hiding a voluntary line never changes the energy.</p>
+        <p class="hint" id="energyNote">Calculated for you from the values above. Hiding a voluntary line never changes the energy.</p>
+        <details class="advanced" style="flex:1 1 100%;margin-top:0">
+          <summary>Advanced: energy factors used</summary>
+          <p class="hint">Annex XIV factors per gram: fat 37 kJ/9 kcal · carbohydrate <b>except polyols</b> 17/4 · polyols 10/2.4 (erythritol 0) · protein 17/4 · fibre 8/2 · alcohol 29/7. Polyols are part of carbohydrate, so they are not counted twice.</p>
+        </details>
       </div>
-      <h3>Voluntary lines to print</h3>
+      <h3>Voluntary lines to print <span class="opt">Optional</span></h3>
       <p class="hint">These switches only show or hide the printed line. The amounts you entered above always feed the energy calculation, shown or not.</p>
       <div class="chips" id="volChips"></div>
-      <h3>Per-portion column (voluntary)</h3>
+      <h3>Per-portion column <span class="opt">Optional</span></h3>
       <div class="fields">
         <label class="f">Portion size (<span class="unitEcho2">g</span>, blank = off)<input type="number" id="portion" min="0" step="any" inputmode="decimal"></label>
         <label class="f">Portions per pack<input type="number" id="portions" min="0" step="any" inputmode="decimal"></label>
@@ -627,31 +750,42 @@ section.block{margin-top:32px}
       <p class="hint">If you show a portion, state its size next to the table and how many portions the pack contains (Article 33). % reference intake is added automatically.</p>
       <label class="f" style="max-width:340px">Salt helper — sodium (g) → salt = sodium × 2.5
         <input type="number" id="sodium" min="0" step="any" inputmode="decimal" placeholder="type sodium, salt fills in"></label>
+      <div class="nextstep"><span class="next-label">Next</span>
+        <a class="btn primary" href="#step5">Continue to allergens ↓</a></div>
     </div>
 
     <div class="card" id="step5">
       <h2><span class="step">5</span>Allergens — the EU 14</h2>
-      <p class="sub">Tap every allergen used as an ingredient or processing aid. It must be emphasised in the ingredients
-      list (Article 21, Annex II) — in the preview <b>and</b> in the SVG/text exports. Detection is a keyword aid, not proof:
-      it knows tahini = sesame, caseinate = milk and E220–E228 = sulphites, and it ignores rice flour and coconut cream,
-      but you must still verify compound ingredients, processing aids, Annex II exemptions (e.g. wheat-based glucose syrup,
-      fully refined soybean oil) and the sulphites threshold (declaration only above 10 mg/kg or 10 mg/litre as SO₂).
-      “May contain” is voluntary precautionary wording for genuine cross-contact risk — not a substitute for cleaning controls.</p>
+      <p class="sub"><b>What to do:</b> tap every allergen used as an ingredient or processing aid. Each one is
+      emphasised in the ingredients list (Article 21) in the preview and in both exports. Automatic detection is a
+      keyword aid, <b>not proof</b> — you must still verify compound ingredients and processing aids.
+      <b>Next:</b> review and download your label.</p>
       <h3 style="margin-top:4px">Contains</h3>
       <div class="chips" id="containsChips"></div>
-      <h3>May contain (cross-contact)</h3>
+      <h3>May contain (cross-contact) <span class="opt">Optional</span></h3>
       <div class="chips" id="mayChips"></div>
+      <details class="advanced">
+        <summary>Advanced allergen notes</summary>
+        <p class="hint">Detection knows tahini = sesame, caseinate = milk and E220–E228 = sulphites, and ignores
+        rice flour and coconut cream. Check Annex II exemptions (e.g. wheat-based glucose syrup, fully refined
+        soybean oil) and the sulphites threshold (declaration only above 10 mg/kg or 10 mg/litre as SO₂).
+        “May contain” is voluntary precautionary wording for genuine cross-contact risk — not a substitute for
+        cleaning controls.</p>
+      </details>
+      <div class="nextstep"><span class="next-label">Next</span>
+        <a class="btn primary" href="#preview">Review label ↓</a></div>
     </div>
   </div>
 
   <!-- PREVIEW -->
   <div class="preview-col" id="preview">
     <div class="card" style="padding:16px">
-      <h2 style="margin-bottom:12px">Your label</h2>
+      <h2 style="margin-bottom:4px">Review &amp; download your label</h2>
+      <p class="sub"><b>What to do:</b> read the preview as a customer would, fix any warnings in the label check below, then download.</p>
       <div class="label" id="labelPreview" aria-live="polite"></div>
       <div class="dlrow">
-        <button class="btn primary" id="dlSvg" type="button">Download SVG</button>
-        <button class="btn" id="dlTxt" type="button">Download text</button>
+        <button class="btn primary" id="dlSvg" type="button">Download label (SVG)</button>
+        <button class="btn" id="dlTxt" type="button">Download label (text)</button>
         <button class="btn" id="copyTxt" type="button">Copy label text</button>
       </div>
       <p class="hint">SVG opens in Inkscape, Scribus or LibreOffice for print artwork, with allergens kept <b>bold</b> in the ingredients.
@@ -660,8 +794,8 @@ section.block{margin-top:32px}
     </div>
 
     <div class="card checks-card">
-      <h2>Label check</h2>
-      <p class="sub">Live sanity checks against the main FIC rules. This is a helper, not legal approval — the food business remains responsible for the label.</p>
+      <h2>Check my label</h2>
+      <p class="sub">Live sanity checks against the main EU rules. Fix every warning before printing. This is a helper, not legal approval — your business remains responsible for the label.</p>
       <div class="score"><span class="num" id="scoreNum">–</span><div class="bar"><i id="scoreBar" style="width:0%"></i></div></div>
       <p class="scorecap" id="scoreCap">Checks passed — <b>not</b> a compliance score. A label can pass every check here and still not be legally complete.</p>
       <ul class="checks" id="checks"></ul>
@@ -765,7 +899,9 @@ section.block{margin-top:32px}
   so each pick below is judged on things you can check: a real open-source licence, an identifiable maintainer,
   active use in the EU, and no paywall on the core job.</p>
 
-  <div class="verdict">
+  <details class="advanced stack-details">
+    <summary>Optional: the free / open-source tool stack behind this page</summary>
+  <div class="verdict" style="margin-top:12px">
     <h3>The verdict</h3>
     <p>There is no single, well-known open-source app that generates a complete EU-compliant food label end to end.
     The legitimate free route is a small stack: <b>CoFID</b> ingredient data and <b>Open Food Facts</b>
@@ -881,6 +1017,7 @@ section.block{margin-top:32px}
   <p class="hint" style="margin-top:12px">For developers: the MIT-licensed <b>nutri-score</b> JavaScript library calculates
   Nutri-Score class, and Open Food Facts’ own AGPL server code contains reference implementations of Nutri-Score, NOVA and
   allergen handling that you can read or reuse under its licence.</p>
+  </details>
 </section>
 
 <section class="block">
@@ -2367,6 +2504,32 @@ document.addEventListener("input",function(e){
 });
 document.addEventListener("change",render);
 applyPreset("chickpeas");
+})();
+</script>
+<script>
+/* Tutorial guide: show on first run, remember dismissal only (no other data stored here) */
+(function(){
+"use strict";
+var KEY="eu-label-tutorial-dismissed";
+var guide=document.getElementById("tutorial");
+if(!guide)return;
+function stored(){try{return window.localStorage.getItem(KEY)==="1"}catch(e){return false}}
+function setStored(v){try{v?window.localStorage.setItem(KEY,"1"):window.localStorage.removeItem(KEY)}catch(e){}}
+if(stored())guide.hidden=true;
+var dismiss=document.getElementById("tutorialDismiss");
+if(dismiss)dismiss.addEventListener("click",function(){
+  guide.hidden=true;setStored(true);
+  var opener=document.querySelector("[data-howto]");
+  if(opener)opener.focus();
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-howto]"),function(b){
+  b.addEventListener("click",function(){
+    guide.hidden=false;setStored(false);
+    guide.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+    var title=document.getElementById("tutorialTitle");
+    if(title){title.setAttribute("tabindex","-1");title.focus({preventScroll:true});}
+  });
+});
 })();
 </script>
 </body>
