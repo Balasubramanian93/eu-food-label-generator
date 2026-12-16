@@ -8,31 +8,33 @@
 <title>EU Food Label Generator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Enterprise design system
-   Navy #0F2A44 primary surfaces · slate neutrals · one blue accent #0B6E8C
-   Semantic colours reserved for status: green success, amber warning, red error.
-   8px spacing scale · 8px card radius · WCAG AA text contrast · 44px touch targets */
+/* Design system — Minimalism & Swiss Style app shell (adapted from the
+   ui-ux-pro-max design search for an enterprise compliance tool, density 8/10)
+   Primary #1E3A5F · secondary #2563EB · CTA accent #059669 (black text, 5.6:1)
+   Background #F8FAFC · foreground #0F172A · card #FFFFFF · muted #F1F3F5
+   Muted foreground #475569 · border #E4E7EB · destructive #DC2626 · ring #1E3A5F
+   Outfit headings / Work Sans body · dense spacing · 44px touch targets */
 :root{
   color-scheme:light dark;
-  --bg:#EEF2F6; --panel:#FFFFFF; --panel2:#FFFFFF; --surface2:#F8FAFC;
-  --ink:#0F172A; --muted:#475569; --line:#CBD5E1; --line-strong:#94A3B8;
-  --navy:#0F2A44; --navy-ink:#FFFFFF; --navy-muted:#C7D6E6;
-  --accent:#0B6E8C; --accent-hover:#095A73; --accent-ink:#FFFFFF;
-  --link:#0B5F7A; --focus:#0284C7; --chip:#F1F5F9; --selected:#E0F2F7;
-  --ok:#166534; --ok-bg:#E7F6EC; --ok-line:#86C79B;
-  --warn-ink:#7C4A03; --amber:#FEF3C7; --amber-line:#D97706;
-  --red:#B42318; --red-bg:#FEF2F2; --red-line:#F1A9A3;
-  --shadow:0 1px 2px rgba(15,42,68,.08),0 8px 24px rgba(15,42,68,.08);
-  --radius:8px;
+  --bg:#F8FAFC; --panel:#FFFFFF; --panel2:#FFFFFF; --surface2:#F1F3F5;
+  --ink:#0F172A; --muted:#475569; --line:#E4E7EB; --line-strong:#64748B;
+  --navy:#1E3A5F; --navy-ink:#FFFFFF; --navy-muted:#D7E3F0;
+  --accent:#059669; --accent-hover:#10B981; --accent-ink:#000000;
+  --link:#1D4ED8; --focus:#1E3A5F; --chip:#F1F3F5; --selected:#EAF0F7;
+  --ok:#047857; --ok-bg:#ECFDF5; --ok-line:#6EE7B7;
+  --warn-ink:#92400E; --amber:#FFFBEB; --amber-line:#D97706;
+  --red:#DC2626; --red-bg:#FEF2F2; --red-line:#FCA5A5;
+  --shadow:0 1px 2px rgba(15,23,42,.06);
+  --radius:6px;
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#0B1220;--panel:#111C2E;--panel2:#16233A;--surface2:#0F1A2C;
   --ink:#E6EDF7;--muted:#A8B8CC;--line:#2A3B55;--line-strong:#47617F;
-  --navy:#0F2A44;--navy-muted:#B9CBDE;
-  --accent:#0E7FA8;--accent-hover:#0B6E8C;--link:#5EC8E8;--focus:#38BDF8;
-  --chip:#1B2A42;--selected:#123A4D;
+  --navy:#1E3A5F;--navy-muted:#B9CBDE;
+  --accent:#34D399;--accent-hover:#6EE7B7;--link:#93C5FD;--focus:#93C5FD;
+  --chip:#1B2A42;--selected:#1E3A5F;
   --ok:#7BD99A;--ok-bg:#123524;--ok-line:#2E7D4F;
   --warn-ink:#FCD9A0;--amber:#3A2C10;--amber-line:#B07D1E;
   --red:#FFA79E;--red-bg:#3D1A17;--red-line:#8C3A33;
@@ -42,7 +44,7 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-family:"Work Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:15px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.5}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px}
@@ -289,9 +291,119 @@ section.block>p.lead{color:var(--muted);max-width:80ch;margin:0 0 16px}
   body{background:#fff}.hero,.stepnav,.presets,.form-col,.dlrow,.checks-card,section.block,.toast{display:none!important}
   .grid{grid-template-columns:1fr}.label{box-shadow:none}.card{box-shadow:none;border:0}
 }
+/* ===== App-shell layer: Swiss grid, left step rail, dense workflow ===== */
+:root{--primary:#1E3A5F;--on-primary:#FFFFFF;--secondary:#2563EB;--ring:#1E3A5F;
+  --sp-1:2px;--sp-2:4px;--sp-3:8px;--sp-4:12px;--sp-5:16px;--sp-6:24px;--sp-7:32px}
+@media (prefers-color-scheme:dark){:root{--ring:#93C5FD;--accent-ink:#000000}}
+body{font-family:"Work Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px}
+h1,h2,h3,.hero h1,.card h2,.card h3,section.block>h2,.tool h3,.mini h3,.verdict h3,.score .num,.energybox .big{
+  font-family:Outfit,"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+input,select,textarea,.sumcell .v,.comprow .cvals,.result .rmeta,.cand .cmeta{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+button,.chip,.stepnav a,summary{cursor:pointer}
+.btn,.chip,.stepnav a,.result,input,select,textarea{transition:background-color .2s,border-color .2s,color .2s}
+.skip{position:absolute;left:16px;top:-64px;z-index:100;background:var(--primary);color:#fff;
+  padding:12px 16px;border-radius:4px;font-weight:600;transition:top .2s}
+.skip:focus{top:12px;color:#fff}
+.wrap{max-width:1440px;padding:24px 24px 64px}
+/* Compact primary header (app bar, not a marketing hero) */
+.hero{padding:24px 32px;border-radius:6px;border-bottom:4px solid var(--accent)}
+.hero h1{font-size:clamp(26px,3vw,34px);font-weight:600}
+.hero p{margin-top:8px;font-size:15px}
+.hero .row{margin-top:16px;gap:6px}
+.pill{border-radius:4px;padding:4px 8px;font-size:12.5px}
+/* Step navigation */
+.stepnav{border-radius:6px;box-shadow:none}
+.stepnav a{border-radius:4px}
+.stepnav a:hover{background:var(--chip)}
+.stepnav a.active{background:var(--selected);color:var(--primary);box-shadow:inset 3px 0 0 var(--secondary)}
+@media (prefers-color-scheme:dark){.stepnav a.active{color:var(--ink)}}
+.stepnav a .n,.step{border-radius:4px;background:var(--primary)}
+.rail-label{display:none}
+/* Live status strip — reflects the real checker and source state */
+.statusstrip{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;background:var(--panel);
+  border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin-top:16px;font-size:13.5px}
+.statusitem{display:inline-flex;align-items:center;gap:8px;min-height:24px}
+.statusitem .slabel{color:var(--muted);font-weight:500}
+.statusitem strong{font-weight:600;font-variant-numeric:tabular-nums}
+.sdot{width:8px;height:8px;border-radius:2px;background:var(--secondary);flex:none}
+.sdot.ok{background:var(--accent)}
+.sdot.info{background:var(--primary)}
+@media (prefers-color-scheme:dark){.sdot.info{background:var(--link)}}
+/* Dense workflow spacing (44px targets kept) */
+.presets{margin:16px 0 8px}
+.grid{gap:16px;margin-top:16px}
+.card{padding:20px;margin-bottom:16px;box-shadow:none}
+.card h2{font-size:18px;font-weight:600}
+.card h3{margin:16px 0 8px}
+.sub{margin-bottom:12px}
+.fields{gap:12px}
+.nut{border-radius:4px;padding:6px 12px}
+.btn,.chip{border-radius:4px}
+.btn.primary,.btn.lime{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover,.btn.lime:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#000}
+.chip[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+@media (prefers-color-scheme:dark){
+  .chip[aria-pressed=true]{background:var(--secondary);border-color:var(--secondary)}
+  .step,.stepnav a .n,.cand .letter,.tag.m{background:var(--secondary);color:#fff}
+}
+input[type=text],input[type=number],input[type=date],input[type=password],select,textarea{border-radius:4px;padding:8px 12px}
+input:focus,select:focus,textarea:focus{border-color:var(--secondary);outline:2px solid var(--ring);outline-offset:1px}
+input[aria-invalid=true]{border-color:var(--red);outline:2px solid var(--red);outline-offset:1px}
+.tag{border-radius:2px}
+.energybox{border-radius:4px;padding:12px 16px;margin-top:12px}
+.result,.rline,.cand,.checks li{border-radius:4px}
+.result:hover{background:var(--selected)}
+.checks .ic{border-radius:4px}
+.bar i{background:var(--accent)}
+.srcbadge{border-color:var(--secondary);border-radius:2px}
+.cand.rec{border-color:var(--secondary);box-shadow:0 0 0 2px var(--selected)}
+.comprow.disagree .ck{color:var(--warn-ink)}
+.dyor,.recbox{border-left-width:1px;border-radius:4px}
+section.block{margin-top:32px}
+.mini,.tool{padding:16px;box-shadow:none}
+.flow .fstep{border-top:3px solid var(--secondary);border-radius:4px;padding:12px}
+.verdict{border-bottom:4px solid var(--accent)}
+.orderstrip .o{border-radius:4px;padding:6px 10px}
+.toast{border-radius:4px;background:var(--primary)}
+/* Printed label stays plain black-on-white artwork, apart from app chrome */
+.label{font-family:Arial,Helvetica,sans-serif;border-radius:2px;box-shadow:none}
+.preview-col .card:first-child{background:var(--surface2)}
+/* Desktop: sticky left step rail + content column */
+@media (min-width:1024px){
+  .wrap{display:grid;grid-template-columns:216px minmax(0,1fr);column-gap:24px;align-items:start}
+  .hero{grid-column:1/-1}
+  .stepnav{grid-column:1;grid-row:2/span 24;position:sticky;top:24px;flex-direction:column;
+    align-items:stretch;gap:2px;padding:12px;margin-top:16px}
+  .rail-label{display:block;font-family:Outfit,"Work Sans",sans-serif;font-weight:600;font-size:13px;
+    color:var(--muted);padding:4px 12px 8px}
+  .stepnav a{width:100%}
+  .stepnav a.nav-plain{padding-left:42px}
+  .stepnav .spacer{flex:none;height:1px;background:var(--line);margin:8px 4px}
+  .statusstrip,.presets,.wrap>p.hint,.grid,section.block{grid-column:2;min-width:0}
+  .card,section.block,.preview-col .card{scroll-margin-top:24px}
+  .preview-col{top:24px}
+}
+@media (max-width:1279px){.grid{grid-template-columns:minmax(0,1fr)}.preview-col{position:static}}
+/* Tablet / phone: compact sticky top step nav */
+@media (max-width:1023px){
+  .wrap{padding:16px 16px 56px}
+  .stepnav{top:8px;margin-top:12px}
+  .card,section.block,.preview-col .card{scroll-margin-top:120px}
+}
+@media (max-width:640px){
+  .stepnav a{padding:8px}
+  .statusstrip{gap:4px 16px;padding:8px 12px}
+  .hero{padding:20px 16px}
+  .card{padding:16px 12px}
+  .wrap{padding:12px 12px 56px}
+}
+@media print{.statusstrip,.skip{display:none!important}.wrap{display:block}}
+
 </style>
 </head>
 <body>
+<a class="skip" href="#step1">Skip to product details</a>
 <div class="wrap">
 
 <header class="hero">
@@ -313,16 +425,24 @@ section.block>p.lead{color:var(--muted);max-width:80ch;margin:0 0 16px}
 </header>
 
 <nav class="stepnav" aria-label="Label steps">
+  <span class="rail-label">Workflow</span>
   <a href="#step1"><span class="n">1</span>Product</a>
   <a href="#verifyCard"><span class="n">2</span>Cross-check</a>
   <a href="#recipeCard"><span class="n">3</span>Recipe</a>
   <a href="#step4"><span class="n">4</span>Nutrition</a>
   <a href="#step5"><span class="n">5</span>Allergens</a>
   <span class="spacer"></span>
-  <a href="#preview">Label preview</a>
-  <a class="nav-extra" href="#rules">EU rules</a>
-  <a class="nav-extra" href="#tools">Free tools</a>
+  <a class="nav-plain" href="#preview">Label preview</a>
+  <a class="nav-plain nav-extra" href="#rules">EU rules</a>
+  <a class="nav-plain nav-extra" href="#tools">Free tools</a>
 </nav>
+
+<div class="statusstrip" aria-label="Tool status">
+  <span class="statusitem"><span class="sdot ok" aria-hidden="true"></span><span class="slabel">Label check</span><strong id="statusChecks">—</strong></span>
+  <span class="statusitem"><span class="sdot info" aria-hidden="true"></span><span class="slabel">Sources</span><strong>CoFID built in · Open Food Facts</strong></span>
+  <span class="statusitem"><span class="sdot" aria-hidden="true"></span><span class="slabel">USDA</span><strong id="statusUsda">off — add your key in step 2</strong></span>
+  <span class="statusitem"><span class="slabel">Exports</span><strong>SVG · text · copy</strong></span>
+</div>
 
 <div class="presets" role="group" aria-label="Example presets">
   <span>Start from:</span>
@@ -464,7 +584,7 @@ section.block>p.lead{color:var(--muted);max-width:80ch;margin:0 0 16px}
       <div class="recipesum" id="recipeSum" hidden>
         <h3>Calculated values per 100 g of finished product</h3>
         <div class="sumgrid" id="sumGrid"></div>
-        <div id="recipeWarnings"></div>
+        <div id="recipeWarnings" aria-live="polite"></div>
         <div class="dlrow">
           <button class="btn primary" id="applyRecipe" type="button">Apply nutrition to label ↓</button>
           <button class="btn" id="applyIngredients" type="button">Use as ingredients list</button>
@@ -1192,6 +1312,7 @@ function runChecks(cont,my,r){
   var okCount=checks.filter(function(c){return c.level==="ok"}).length;
   var pct=Math.round(okCount/checks.length*100);
   $("scoreNum").textContent=okCount+"/"+checks.length;
+  var scEl=$("statusChecks");if(scEl)scEl.textContent=okCount+"/"+checks.length+" passed";
   $("scoreBar").style.width=pct+"%";
   $("scoreCap").innerHTML=okCount+" of "+checks.length+" checks passed — <b>not</b> a compliance score. "+
     "A label can pass every check here and still not be legally complete (see “Not verified” below).";
@@ -1395,7 +1516,7 @@ function renderSearch(){
     var meta=row[0]+" · fat "+fmt2(row[2])+" · carbs "+fmt2(row[6])+" · sugars "+fmt2(row[7])+
       " · fibre "+fmt2(row[9])+(row[13]===1?" (AOAC)":row[13]===2?" (NSP)":"")+
       " · protein "+fmt2(row[10])+" · salt "+fmt2(row[11])+(row[14]?" · per 100 ml":"")+
-      (miss.length?" · ⚠ no "+miss.join("/")+" value":"");
+      (miss.length?" · missing "+miss.join("/")+" value":"");
     return '<div class="result"><div class="rinfo"><div class="rname">'+esc(row[1])+'</div>'+
       '<div class="rmeta">'+esc(meta)+'</div></div>'+
       '<button class="btn" type="button" data-add="'+i+'">Add</button></div>';
@@ -1564,7 +1685,7 @@ $("exampleRecipe").onclick=function(){
   });
   renderRecipeLines();updateRecipeSummary();
   toast("Example loaded — edit the weights, then enter your finished batter weight");
-  $("recipeCard").scrollIntoView({behavior:"smooth",block:"start"});
+  $("recipeCard").scrollIntoView({behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"),block:"start"});
 };
 
 
@@ -1935,8 +2056,8 @@ function renderVerify(){
       var meta=c.meta.join(" · ")+
         " · fat "+fmtCmp(c,"fat")+" · carbs "+fmtCmp(c,"carbs")+" · sugars "+fmtCmp(c,"sugars")+
         " · fibre "+fmtCmp(c,"fibre")+" · protein "+fmtCmp(c,"protein")+" · salt "+fmtCmp(c,"salt")+
-        (miss.length?" · ⚠ missing "+miss.join("/"):"")+
-        (flags.length?" · ⚠ "+flags.length+" plausibility flag(s)":"");
+        (miss.length?" · missing "+miss.join("/"):"")+
+        (flags.length?" · "+flags.length+" plausibility flag(s)":"");
       return '<div class="result"><div class="rinfo"><div class="rname">'+esc((c.brand?c.brand+" — ":"")+c.name)+'</div>'+
         '<div class="rmeta">'+esc(meta)+'</div>'+
         (c.url?'<div class="rmeta"><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.urlLabel||"Source record")+" →</a></div>":"")+
@@ -1944,7 +2065,7 @@ function renderVerify(){
         (inCmp?"✓ Comparing":"Compare")+"</button></div>";
     }).join("");
     return '<div class="srcgroup"><h3>'+esc(grp.title)+' <span class="srcbadge '+grp.badgeCls+'">'+esc(grp.badge)+"</span></h3>"+
-      '<p class="srcstatus'+(grp.err?" err":"")+'">'+esc(grp.status)+"</p>"+
+      '<p class="srcstatus'+(grp.err?" err":"")+'"'+(grp.err?' role="alert"':'')+'>'+esc(grp.status)+"</p>"+
       (rows?'<div class="results" style="margin-top:0">'+rows+"</div>":"")+"</div>";
   }).join("")+
   '<p class="hint" style="margin-top:12px">Attribution: CoFID © Public Health England, Open Government Licence v3.0 · '+
@@ -1968,7 +2089,7 @@ function renderCompare(){
       '<div class="cmeta"><b>'+esc(c.sourceLabel)+"</b> · per "+esc(c.per)+"<br>"+esc(c.meta.join(" · "))+"</div>"+
       (c.ingredients?'<div class="cmeta">Ingredients: '+esc(c.ingredients.slice(0,220))+(c.ingredients.length>220?"…":"")+"</div>":"")+
       (c.notes.length?'<div class="cmeta">'+c.notes.map(esc).join("<br>")+"</div>":"")+
-      (flags.length?'<div class="cflags"><b>⚠ Check before using:</b><ul>'+flags.map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+"</ul></div>":"")+
+      (flags.length?'<div class="cflags"><b>Check before using:</b><ul>'+flags.map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+"</ul></div>":"")+
       (c.url?'<div class="cmeta"><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.urlLabel||"Source record")+" →</a></div>":"")+
       '<div class="dlrow"><button class="btn primary" type="button" data-apply="'+esc(c.id)+'">Use these values</button>'+
       '<button class="btn" type="button" data-torecipe="'+esc(c.id)+'">Add to recipe</button>'+
@@ -1987,7 +2108,7 @@ function renderCompare(){
     }
     var missing=cands.length-vals.length;
     return '<div class="comprow'+(disagree?" disagree":"")+'"><div class="ck">'+esc(n.label)+
-      (disagree?' <span aria-label="sources disagree">⚠</span>':"")+'</div><div class="cvals">'+
+      (disagree?' <span class="range">— sources disagree</span>':"")+'</div><div class="cvals">'+
       cands.map(function(c){return "<span><b>"+letters[c.id]+":</b> "+esc(fmtCmp(c,n.id))+"</span>"}).join("")+
       (rangeText?'<span class="range">'+esc(rangeText)+(disagree?" — sources disagree":"")+"</span>":"")+
       (missing?'<span class="range">'+missing+" source(s) missing this</span>":"")+
@@ -2004,7 +2125,7 @@ function renderCompare(){
       winner._reasons.map(function(r){return "<li>"+esc(r)+"</li>"}).join("")+"</ul>"+
       (winner._pens.length?'<p style="margin:8px 0 0"><b>Still check:</b> '+esc(winner._pens.join("; "))+".</p>":"")+
       '<p style="margin:8px 0 0">This is a recommendation, not a verdict — <b>you decide</b> what to add. '+
-      'Where rows are flagged ⚠ the sources disagree; find out why (different form, recipe change, or a copied error) '+
+      'Where a row says “sources disagree”, the sources disagree; find out why (different form, recipe change, or a copied error) '+
       'rather than picking the number you like. <b>Do your own research</b> and verify with your supplier specification '+
       'or lab analysis before selling.</p></div>';
   }
@@ -2075,7 +2196,7 @@ function doApplyCandidate(c){
   toast("Values applied to step 4 from "+c.sourceLabel+
     (missing.length?" — missing "+missing.join(", ")+", left blank for you to fill":"")+
     ". Verify before printing.");
-  $("nutgrid").scrollIntoView({behavior:"smooth",block:"start"});
+  $("nutgrid").scrollIntoView({behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"),block:"start"});
 }
 function candidateToRecipe(c){
   var vals={};
@@ -2087,7 +2208,7 @@ function candidateToRecipe(c){
     fibreMethod:c.fibreMethod||0,perMl:c.per==="100 ml",custom:c.source!=="cofid",
     sourceLabel:c.sourceLabel+" · "+c.code+" — verify before selling"});
   toast("Added to the recipe in step 3 — set the weight you use");
-  $("recipeCard").scrollIntoView({behavior:"smooth",block:"start"});
+  $("recipeCard").scrollIntoView({behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"),block:"start"});
 }
 
 $("verifyBtn").addEventListener("click",runVerifySearch);
@@ -2134,12 +2255,14 @@ document.getElementById("verifyCard").addEventListener("click",function(e){
 
 /* BYOK panel */
 function refreshKeyStatus(msg){
-  var el=$("keyStatus");
+  var el=$("keyStatus"),su=$("statusUsda");
+  if(su)su.textContent=usdaKey()?"on — your key":"off — add your key in step 2";
   if(msg){el.textContent=msg;return}
   el.textContent=usdaKey()
     ?"A USDA key is saved in this browser — USDA will be included in searches. The key itself is not shown here."
     :"No USDA key saved — USDA source is off. CoFID and Open Food Facts still work.";
 }
+$("usdaKey").addEventListener("input",function(){this.removeAttribute("aria-invalid")});
 $("keyShow").addEventListener("click",function(){
   var inp=$("usdaKey"),show=inp.type==="password";
   inp.type=show?"text":"password";
@@ -2147,8 +2270,8 @@ $("keyShow").addEventListener("click",function(){
 });
 $("keySave").addEventListener("click",function(){
   var v=$("usdaKey").value.trim();
-  if(!v){toast("Paste your USDA key first");return}
-  if(/\s/.test(v)||v.length<10){toast("That does not look like a USDA API key — check for spaces or a partial paste");return}
+  if(!v){$("usdaKey").setAttribute("aria-invalid","true");toast("Paste your USDA key first");return}
+  if(/\s/.test(v)||v.length<10){$("usdaKey").setAttribute("aria-invalid","true");toast("That does not look like a USDA API key — check for spaces or a partial paste");return}
   if(!storeSet(USDA_KEY_STORE,v)){
     refreshKeyStatus("This browser blocked local storage, so the key could not be saved. USDA stays off; CoFID and Open Food Facts still work.");
     return;
@@ -2220,6 +2343,21 @@ function applyPreset(key){
 Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"),function(b){
   b.onclick=function(){applyPreset(b.dataset.preset);toast("Example loaded — replace with your verified values")};
 });
+
+/* Active step highlighting */
+if("IntersectionObserver" in window){
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll(".stepnav a[href^='#']"));
+  var byId={};navLinks.forEach(function(a){byId[a.getAttribute("href").slice(1)]=a});
+  var spy=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting)return;
+      navLinks.forEach(function(a){a.classList.remove("active");a.removeAttribute("aria-current")});
+      var link=byId[en.target.id];
+      if(link){link.classList.add("active");link.setAttribute("aria-current","true")}
+    });
+  },{rootMargin:"-30% 0px -60% 0px"});
+  Object.keys(byId).forEach(function(id){var el=$(id);if(el)spy.observe(el)});
+}
 
 /* Live updates */
 document.addEventListener("input",function(e){
